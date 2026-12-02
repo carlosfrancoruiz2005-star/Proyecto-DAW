@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Gabriel Fernando Maldonado Pérez" />
+    <meta
+      name="description"
+      content="CRUD de clases de yoga y actividades de bienestar con validaciones en JavaScript."
+    />
+    <title>Gestión de clases de bienestar | Portal de Actividades Culturales y Deportivas</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <style>
+      /* CSS interno: estilos exclusivos de crudClasesBienestar.html */
+      .panel-crud {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--espacio);
+        align-items: start;
+      }
+      .panel-crud > section {
+        min-width: 0;
+      }
+      .boton-chico {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.85rem;
+        margin: 0 0.25rem 0.25rem 0;
+      }
+      .celda-acciones {
+        white-space: nowrap;
+      }
+      #mensaje-general {
+        display: none;
+      }
+      #resumen-registros {
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+      }
+      #formulario-clase textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      #formulario-clase input[type="time"] {
+        width: 100%;
+        padding: 0.6rem 0.7rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 8px;
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html">Deportes</a></li>
+          <li><a href="bienestar.html">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html">Actividades culturales</a>
+      <a href="crudTorneos.html">Torneos</a>
+      <a href="crudClasesBienestar.html" class="activa" aria-current="page">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+    <main>
+      <section id="presentacion-crud" class="portada-seccion">
+        <h1>Gestión de clases de bienestar</h1>
+        <p style="margin-bottom: 0">
+          Registra, consulta, edita y elimina las clases de yoga, meditación, pausas activas y otras actividades de
+          bienestar.
+        </p>
+      </section>
+
+      <div id="mensaje-general" role="status"></div>
+
+      <div class="panel-crud">
+        <section id="seccion-formulario" class="tarjeta">
+          <h2 id="titulo-formulario">Nueva clase</h2>
+          <form id="formulario-clase" class="formulario dos-columnas" novalidate autocomplete="off">
+            <div class="campo">
+              <label for="nombre">Nombre de la clase</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Yoga para principiantes" />
+              <span class="error-campo" id="error-nombre"></span>
+            </div>
+            <div class="campo">
+              <label for="instructor">Instructor</label>
+              <input type="text" id="instructor" name="instructor" placeholder="Ejemplo: Laura Mendoza" />
+              <span class="error-campo" id="error-instructor"></span>
+            </div>
+            <div class="campo">
+              <label for="tipo">Tipo de actividad</label>
+              <select id="tipo" name="tipo">
+                <option value="">Selecciona un tipo</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Meditación">Meditación</option>
+                <option value="Pausas activas">Pausas activas</option>
+                <option value="Otra actividad">Otra actividad de bienestar</option>
+              </select>
+              <span class="error-campo" id="error-tipo"></span>
+            </div>
+            <div class="campo">
+              <label for="cupos">Cupos disponibles</label>
+              <input type="text" id="cupos" name="cupos" inputmode="numeric" placeholder="Ejemplo: 20" />
+              <span class="error-campo" id="error-cupos"></span>
+            </div>
+            <div class="campo">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" />
+              <span class="error-campo" id="error-fecha"></span>
+            </div>
+            <div class="campo">
+              <label for="hora">Hora de inicio</label>
+              <input type="time" id="hora" name="hora" />
+              <span class="error-campo" id="error-hora"></span>
+            </div>
+            <div class="campo campo-completo">
+              <fieldset>
+                <legend>Modalidad</legend>
+                <div class="opciones">
+                  <label><input type="radio" name="modalidad" value="Presencial" /> Presencial</label>
+                  <label><input type="radio" name="modalidad" value="Virtual" /> Virtual</label>
+                </div>
+              </fieldset>
+              <span class="error-campo" id="error-modalidad"></span>
+            </div>
+            <div class="campo campo-completo">
+              <div class="opciones">
+                <label for="colchoneta"
+                  ><input type="checkbox" id="colchoneta" name="colchoneta" /> Los estudiantes deben llevar
+                  colchoneta</label
+                >
+              </div>
+            </div>
+            <div class="campo campo-completo">
+              <label for="descripcion">Descripción</label>
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                placeholder="Describe la clase (entre 10 y 150 caracteres)"
+              ></textarea>
+              <span class="error-campo" id="error-descripcion"></span>
+            </div>
+            <div class="grupo-botones campo-completo">
+              <button type="submit" id="boton-guardar" class="boton-principal">Guardar clase</button>
+              <button type="button" id="boton-cancelar" class="boton-secundario" style="display: none">
+                Cancelar edición
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="seccion-tabla" class="tarjeta">
+          <h2>Clases registradas</h2>
+          <p id="resumen-registros"></p>
+          <div class="contenedor-tabla">
+            <table class="tabla-datos">
+              <thead>
+                <tr>
+                  <th>Clase</th>
+                  <th>Tipo</th>
+                  <th>Instructor</th>
+                  <th>Fecha</th>
+                  <th>Hora</th>
+                  <th>Cupos</th>
+                  <th>Modalidad</th>
+                  <th>Colchoneta</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+    <script src="js/crud-clases-bienestar.js"></script>
+  </body>
+</html>

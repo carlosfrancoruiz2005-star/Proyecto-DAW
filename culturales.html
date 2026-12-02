@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Nick Adrián Zambrano Arteaga" />
+    <meta name="description" content="Programación de actividades culturales de la Universidad de Guayaquil." />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <title>Actividades Culturales</title>
+
+    <style>
+      .introduccion {
+        text-align: center;
+      }
+
+      .filtros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .filtro-campo {
+        flex: 1 1 250px;
+        max-width: 360px;
+      }
+
+      .filtro-campo label {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      input[type="search"] {
+        width: 100%;
+        padding: 0.6rem 0.7rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 8px;
+        background-color: var(--color-superficie);
+        color: var(--color-texto);
+        font: inherit;
+      }
+
+      #lista-actividades {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .tarjeta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .tarjeta:hover {
+        border-color: var(--color-acento);
+      }
+
+      .tarjeta h3 {
+        margin: 0;
+      }
+
+      .tarjeta img {
+        width: 100%;
+        border-radius: 6px;
+      }
+
+      .categoria {
+        align-self: flex-start;
+        padding: 2px 10px;
+        border: 1px solid var(--color-acento);
+        border-radius: 20px;
+        color: var(--color-acento);
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .fecha,
+      .hora {
+        margin: 0;
+        color: var(--color-suave);
+      }
+
+      .boton-detalle {
+        margin-top: auto;
+        align-self: flex-start;
+      }
+
+      .sin-resultados {
+        text-align: center;
+        color: var(--color-suave);
+      }
+
+      .oculta {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        #lista-actividades {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1200px) {
+        #lista-actividades {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html">Deportes</a></li>
+          <li><a href="bienestar.html">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html">Actividades culturales</a>
+      <a href="crudTorneos.html">Torneos</a>
+      <a href="crudClasesBienestar.html">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+
+    <main>
+      <h1 style="text-align: center">Actividades Culturales UG</h1>
+      <p class="introduccion">
+        Explora la programación artística, académica y comunitaria del campus. Un lugar donde la comunidad UG podrá
+        disfrutar del talento artístico de sus estudiantes.
+      </p>
+
+      <div class="filtros">
+        <div class="filtro-campo">
+          <label for="buscar">Buscar actividad</label>
+          <input type="search" id="buscar" placeholder="Ej: cine, música..." />
+        </div>
+
+        <div class="filtro-campo">
+          <label for="filtro-categoria">Filtrar por categoría</label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas las categorías</option>
+            <option value="musica">Música</option>
+            <option value="artes-escenicas">Artes escénicas</option>
+            <option value="cine">Cine</option>
+            <option value="artes-visuales">Artes visuales</option>
+            <option value="literatura-tradicion">Literatura y tradición</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="lista-actividades" class="contenedor-actividades">
+        <article class="tarjeta" data-categoria="literatura-tradicion">
+          <h3>Comunidad de lectores</h3>
+          <img src="img/comunidad-lectores.webp" alt="Afiche de la Comunidad de lectores" loading="lazy" />
+          <span class="categoria">Literatura y tradición</span>
+          <p class="fecha">Fecha: Viernes, 24 de abril de 2026</p>
+          <p class="hora">Hora: 14:00 a 16:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=comunidad-lectores"
+            aria-label="Ver detalle de Comunidad de lectores"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="cine">
+          <h3>Cine itinerante</h3>
+          <img src="img/cine-itinerante.webp" alt="Afiche del Cine itinerante" loading="lazy" />
+          <span class="categoria">Cine</span>
+          <p class="fecha">Fecha: Jueves, 9 de julio de 2026</p>
+          <p class="hora">Hora: 11:00 a 15:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=cine-itinerante"
+            aria-label="Ver detalle de Cine itinerante"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="musica">
+          <h3>Guerra de bandas</h3>
+          <img src="img/bandas-musicalUG.webp" alt="Afiche de Guerra de bandas de la UG" loading="lazy" />
+          <span class="categoria">Música</span>
+          <p class="fecha">Fecha: Viernes, 25 de septiembre de 2026</p>
+          <p class="hora">Hora: 17:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=guerra-de-bandas"
+            aria-label="Ver detalle de Guerra de bandas"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="artes-escenicas">
+          <h3>Grupo de baile</h3>
+          <img src="img/grupo-baile.webp" alt="Afiche del Grupo de baile de la UG" loading="lazy" />
+          <span class="categoria">Artes escénicas</span>
+          <p class="fecha">Fecha: Martes, 19 de mayo de 2026</p>
+          <p class="hora">Hora: 15:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=grupo-de-baile"
+            aria-label="Ver detalle de Grupo de baile"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="artes-visuales">
+          <h3>Artista plástico</h3>
+          <img src="img/artista-plastico.webp" alt="Afiche de la convocatoria Artista plástico" loading="lazy" />
+          <span class="categoria">Artes visuales</span>
+          <p class="fecha">Fecha: Del 17 al 30 de abril de 2026</p>
+          <p class="hora">Hora: 10:00 a 13:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=artista-plastico"
+            aria-label="Ver detalle de Artista plástico"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="cine">
+          <h3>Narcovid</h3>
+          <img src="img/documentalUG.webp" alt="Afiche del documental Narcovid" loading="lazy" />
+          <span class="categoria">Cine</span>
+          <p class="fecha">Fecha: Jueves, 15 de octubre de 2026</p>
+          <p class="hora">Hora: 16:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=narcovid"
+            aria-label="Ver detalle de Narcovid"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="artes-visuales">
+          <h3>Exposición fotográfica</h3>
+          <img
+            src="img/exposicion-fotografia.webp"
+            alt="Afiche de la Exposición fotográfica Perspectivas superpuestas"
+            loading="lazy"
+          />
+          <span class="categoria">Artes visuales</span>
+          <p class="fecha">Fecha: Miércoles, 20 de mayo de 2026</p>
+          <p class="hora">Hora: 14:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=exposicion-fotografica"
+            aria-label="Ver detalle de Exposición fotográfica"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="literatura-tradicion">
+          <h3>Abordaje a la literatura ecuatoriana</h3>
+          <img src="img/abordaje-literatura.webp" alt="Afiche de Abordaje a la Literatura Ecuatoriana" loading="lazy" />
+          <span class="categoria">Literatura y tradición</span>
+          <p class="fecha">Fecha: 25 y 26 de agosto de 2026</p>
+          <p class="hora">Hora: 09:30 a 15:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=abordaje-literatura"
+            aria-label="Ver detalle de Abordaje a la literatura ecuatoriana"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="musica">
+          <h3>Concierto fin de semestre</h3>
+          <img src="img/conciertoUG.webp" alt="Afiche del Concierto fin de semestre de la UG" loading="lazy" />
+          <span class="categoria">Música</span>
+          <p class="fecha">Fecha: Jueves, 23 de julio de 2026</p>
+          <p class="hora">Hora: 16:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=concierto-fin-semestre"
+            aria-label="Ver detalle de Concierto fin de semestre"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="artes-escenicas">
+          <h3>Festival artístico</h3>
+          <img
+            src="img/festival-artistico.webp"
+            alt="Afiche del Festival artístico de los Jueves Culturales"
+            loading="lazy"
+          />
+          <span class="categoria">Artes escénicas</span>
+          <p class="fecha">Fecha: Jueves, 2 de abril de 2026</p>
+          <p class="hora">Hora: 10:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=festival-artistico"
+            aria-label="Ver detalle de Festival artístico"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="literatura-tradicion">
+          <h3>Día mundial del folclore</h3>
+          <img src="img/festival-folcloreUG.webp" alt="Afiche del Día mundial del folclore en la UG" loading="lazy" />
+          <span class="categoria">Literatura y tradición</span>
+          <p class="fecha">Fecha: Sábado, 22 de agosto de 2026</p>
+          <p class="hora">Hora: 11:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=dia-del-folclore"
+            aria-label="Ver detalle de Día mundial del folclore"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="musica">
+          <h3>Taller de guitarra</h3>
+          <img src="img/taller-guitarraUG.webp" alt="Afiche del Taller de guitarra vacacional" loading="lazy" />
+          <span class="categoria">Música</span>
+          <p class="fecha">Fecha: Lunes, 24 de agosto de 2026</p>
+          <p class="hora">Horarios: 9:00 a 11:00 o 11:00 a 13:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=taller-guitarra"
+            aria-label="Ver detalle de Taller de guitarra"
+            >Ver detalle</a
+          >
+        </article>
+
+        <article class="tarjeta" data-categoria="artes-escenicas">
+          <h3>Taller de teatro</h3>
+          <img src="img/taller-teatralUG.webp" alt="Afiche del Taller de teatro vacacional" loading="lazy" />
+          <span class="categoria">Artes escénicas</span>
+          <p class="fecha">Fecha: Lunes, 3 de Agosto de 2026</p>
+          <p class="hora">Hora: 10:00 a 12:00</p>
+          <a
+            class="boton-principal boton-detalle"
+            href="detalle-cultural.html?id=taller-teatro"
+            aria-label="Ver detalle de Taller de teatro"
+            >Ver detalle</a
+          >
+        </article>
+      </div>
+
+      <p id="sin-resultados" class="sin-resultados oculta" role="status">
+        No hay actividades que coincidan con tu búsqueda.
+      </p>
+    </main>
+
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+    <script>
+      const buscador = document.getElementById("buscar");
+      const selectCategoria = document.getElementById("filtro-categoria");
+      const tarjetas = document.querySelectorAll(".tarjeta");
+      const mensajeSinResultados = document.getElementById("sin-resultados");
+
+      //limpiar el texto, pasa a minusculas, quita tildes y borra espacios sobrantes
+      function normalizarTexto(texto) {
+        return texto
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim();
+      }
+
+      //Revisa cada tarjeta y decide si se muestra o se oculta segun los filtros
+      function filtrarActividades() {
+        const textoBuscado = normalizarTexto(buscador.value); //guarda el texto limpio
+        const categoriaElegida = normalizarTexto(selectCategoria.value);
+        let visibles = 0;
+
+        //recorremos todas las tarjetas
+        tarjetas.forEach((tarjeta) => {
+          const titulo = tarjeta.querySelector("h3").textContent;
+          const categoria = tarjeta.querySelector(".categoria").textContent;
+          const fecha = tarjeta.querySelector(".fecha").textContent;
+          const contenidoNormalizado = normalizarTexto(`${titulo} ${categoria} ${fecha}`);
+          const categoriaTarjeta = normalizarTexto(tarjeta.getAttribute("data-categoria") || "");
+
+          //verifica si el texto buscado aparece dentro de alguna tarjeta
+          const coincideTexto = contenidoNormalizado.includes(textoBuscado);
+          const coincideCategoria = categoriaElegida === "todas" || categoriaTarjeta === categoriaElegida;
+          // Si cumple ambos filtros, muestra la tarjeta y suma 1 al contador; si no, la oculta
+          if (coincideTexto && coincideCategoria) {
+            tarjeta.classList.remove("oculta");
+            visibles++;
+          } else {
+            tarjeta.classList.add("oculta");
+          }
+        });
+        // Si no quedó ninguna tarjeta visible, muestra el aviso; si hay resultados, lo oculta
+        if (visibles === 0) {
+          mensajeSinResultados.classList.remove("oculta");
+        } else {
+          mensajeSinResultados.classList.add("oculta");
+        }
+      }
+
+      buscador.addEventListener("input", filtrarActividades);
+      selectCategoria.addEventListener("change", filtrarActividades);
+
+      filtrarActividades();
+    </script>
+  </body>
+</html>

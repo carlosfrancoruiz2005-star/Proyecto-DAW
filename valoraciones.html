@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Nelson Steven Franco Murillo" />
+    <meta
+      name="description"
+      content="Opiniones y calificaciones de los estudiantes sobre las actividades culturales y deportivas."
+    />
+    <title>Valoraciones | Portal de Actividades Culturales y Deportivas</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <style>
+      /* CSS interno: estilos exclusivos de valoraciones.html */
+      #resumen-valoraciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 1rem;
+        align-items: center;
+        margin-top: 1rem;
+      }
+      #resumen-valoraciones strong {
+        font-size: 1.3rem;
+        line-height: 1.2;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #ffd979;
+      }
+      .filtros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+      #contador-opiniones {
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      .opinion {
+        border-top: 5px solid var(--color-borde);
+      }
+      .opinion[data-calificacion="5"] {
+        border-top-color: var(--color-acento);
+      }
+      .opinion[data-calificacion^="4"] {
+        border-top-color: var(--color-primario);
+      }
+      .opinion[data-calificacion="3"],
+      .opinion[data-calificacion="2"] {
+        border-top-color: var(--color-secundario);
+      }
+      .opinion-cabecera {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.5rem;
+      }
+      .opinion-cabecera h3 {
+        margin-bottom: 0;
+      }
+      .opinion-cabecera .actividad-valorada {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--color-suave);
+      }
+      .avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background-color: var(--color-primario);
+        color: #fff;
+        font-weight: bold;
+      }
+      .estrellas {
+        color: #b7791f;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.4rem;
+      }
+      #mensaje-vacio {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html">Deportes</a></li>
+          <li><a href="bienestar.html">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html" class="activa" aria-current="page">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html">Actividades culturales</a>
+      <a href="crudTorneos.html">Torneos</a>
+      <a href="crudClasesBienestar.html">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+    <main>
+      <section id="presentacion-valoraciones" class="portada-seccion">
+        <h1>Valoraciones de las actividades</h1>
+        <p style="margin-bottom: 0">
+          Lo que opinan los estudiantes sobre los talleres, torneos, conciertos y clases de bienestar de la universidad.
+        </p>
+        <div id="resumen-valoraciones">
+          <strong>★ De 1 a 5</strong>
+          <span
+            >Cada estudiante califica las actividades de 1 (muy mala) a 5 (excelente). Estas son sus 8 opiniones.</span
+          >
+        </div>
+      </section>
+
+      <section id="opiniones">
+        <h2>Opiniones de estudiantes</h2>
+        <p>Filtra las opiniones según la calificación que dieron a cada actividad.</p>
+        <div class="filtros" role="group" aria-label="Filtrar opiniones por calificación">
+          <button type="button" class="boton-secundario filtro-boton activo" data-filtro="todas" aria-pressed="true">
+            Todas
+          </button>
+          <button type="button" class="boton-secundario filtro-boton" data-filtro="5" aria-pressed="false">
+            5 estrellas
+          </button>
+          <button type="button" class="boton-secundario filtro-boton" data-filtro="4" aria-pressed="false">
+            4 estrellas
+          </button>
+          <button type="button" class="boton-secundario filtro-boton" data-filtro="menos" aria-pressed="false">
+            3 o menos
+          </button>
+        </div>
+        <p id="contador-opiniones" aria-live="polite">Mostrando 8 de 8 opiniones</p>
+        <div class="rejilla">
+          <article class="opinion tarjeta" data-calificacion="5">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div>
+                <h3>Andrea Mora</h3>
+                <p class="actividad-valorada">Taller de pintura</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>Muy buen taller. La instructora explicó cada técnica con calma y nos prestó los materiales.</p>
+          </article>
+          <article class="opinion tarjeta" data-calificacion="4">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">LC</span>
+              <div>
+                <h3>Luis Cedeño</h3>
+                <p class="actividad-valorada">Torneo de fútbol</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</p>
+            <p>El torneo estuvo bien organizado y los horarios se cumplieron. Faltó más agua para los equipos.</p>
+          </article>
+          <article class="opinion tarjeta" data-calificacion="3">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">CV</span>
+              <div>
+                <h3>Carla Vera</h3>
+                <p class="actividad-valorada">Clase de yoga</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="3 de 5 estrellas">★★★☆☆</p>
+            <p>La clase fue relajante, pero el salón era pequeño para la cantidad de personas inscritas.</p>
+          </article>
+          <article class="opinion tarjeta" data-calificacion="5">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">MI</span>
+              <div>
+                <h3>Mateo Intriago</h3>
+                <p class="actividad-valorada">Concierto de bienvenida</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>Un concierto excelente, con buen sonido y artistas de la propia universidad. Repetiría sin dudarlo.</p>
+          </article>
+          <article class="opinion tarjeta" data-calificacion="4">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">DS</span>
+              <div>
+                <h3>Daniela Sánchez</h3>
+                <p class="actividad-valorada">Exposición fotográfica</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</p>
+            <p>Fotografías muy interesantes sobre Guayaquil. Me hubiera gustado una visita guiada.</p>
+          </article>
+          <article class="opinion tarjeta" data-calificacion="5">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">JP</span>
+              <div>
+                <h3>Josué Palacios</h3>
+                <p class="actividad-valorada">Torneo de ajedrez</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>Buen nivel de juego y árbitros atentos. Se agradece que haya categorías para principiantes.</p>
+          </article>
+          <article class="opinion tarjeta" data-calificacion="4">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">CR</span>
+              <div>
+                <h3>Camila Reyes</h3>
+                <p class="actividad-valorada">Pausas activas</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</p>
+            <p>Ideales entre clases. Los ejercicios son cortos y se pueden hacer sin cambiarse de ropa.</p>
+          </article>
+          <article class="opinion tarjeta" data-calificacion="2">
+            <div class="opinion-cabecera">
+              <span class="avatar" aria-hidden="true">KZ</span>
+              <div>
+                <h3>Kevin Zambrano</h3>
+                <p class="actividad-valorada">Taller de teatro</p>
+              </div>
+            </div>
+            <p class="estrellas" aria-label="2 de 5 estrellas">★★☆☆☆</p>
+            <p>
+              El contenido era bueno, pero el horario se cruzó con mis clases y no pude asistir a todas las sesiones.
+            </p>
+          </article>
+        </div>
+        <p id="mensaje-vacio" class="mensaje mensaje-error">No hay opiniones con esa calificación.</p>
+      </section>
+
+      <section id="dejar-opinion" class="tarjeta">
+        <h2>¿Participaste en una actividad?</h2>
+        <p>
+          Cuéntanos cómo te fue. Tu valoración ayuda a otros estudiantes a elegir en qué participar y a los
+          organizadores a mejorar.
+        </p>
+        <div class="grupo-botones">
+          <a class="boton-principal" href="crudValoraciones.html">Registrar mi valoración</a>
+          <a class="boton-secundario" href="contacto.html">Escribir a los organizadores</a>
+        </div>
+      </section>
+    </main>
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+    <script src="js/valoraciones.js"></script>
+  </body>
+</html>

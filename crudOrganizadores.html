@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Aron Sebastian Vera Gonzalez" />
+    <meta name="description" content="Gestión de organizadores universitarios del portal CulturaUG." />
+    <title>Organizadores | Portal de Actividades Culturales y Deportivas</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <style>
+      /* CSS INTERNO */
+      main {
+        max-width: 1150px;
+        margin: 0 auto;
+      }
+      h2 {
+        color: var(--color-primario);
+      }
+
+      #contenedor-crud {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        #contenedor-crud {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      #form-organizador .campo {
+        margin-bottom: 0.9rem;
+      }
+      #form-organizador label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      #form-organizador input[type="text"],
+      #form-organizador input[type="number"],
+      #form-organizador input[type="date"],
+      #form-organizador select {
+        width: 100%;
+        padding: 0.55rem;
+        border-radius: 8px;
+        border: 1px solid var(--color-borde);
+        box-sizing: border-box;
+      }
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      input[type="date"]:focus,
+      select:focus {
+        outline: 2px solid var(--color-secundario);
+      }
+      input.campo-invalido,
+      select.campo-invalido {
+        border-color: #c62828 !important;
+      }
+
+      .grupo-opciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .grupo-opciones label {
+        font-weight: 400 !important;
+        display: inline-flex !important;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .error-campo {
+        color: #c62828;
+        font-size: 0.85rem;
+        min-height: 1.1rem;
+        display: block;
+        margin-top: 0.2rem;
+      }
+      .acciones-form {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      #barra-herramientas {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      #buscador {
+        flex: 1 1 200px;
+        padding: 0.55rem;
+        border-radius: 8px;
+        border: 1px solid var(--color-borde);
+      }
+      #contador-registros {
+        font-weight: 600;
+        color: var(--color-primario);
+      }
+
+      .contenedor-tabla {
+        overflow-x: auto;
+      }
+      .tabla-datos {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .tabla-datos th,
+      .tabla-datos td {
+        padding: 0.55rem;
+        text-align: left;
+      }
+      .tabla-datos tbody tr:nth-child(even) {
+        background: rgba(0, 0, 0, 0.04);
+      }
+      .tabla-datos tbody tr:hover {
+        background: rgba(0, 0, 0, 0.08);
+      }
+      .tabla-datos td > button {
+        margin-right: 0.3rem;
+      }
+
+      .etiqueta-area {
+        display: inline-block;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        margin: 0.1rem;
+        font-size: 0.75rem;
+        background: var(--color-secundario);
+        color: var(--color-primario);
+      }
+      #fila-vacia td {
+        text-align: center;
+        padding: 1.5rem;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html">Deportes</a></li>
+          <li><a href="bienestar.html">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html">Actividades culturales</a>
+      <a href="crudTorneos.html">Torneos</a>
+      <a href="crudClasesBienestar.html">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+
+    <main>
+      <section id="presentacion" class="portada-seccion">
+        <h1>Gestión de organizadores</h1>
+        <p>Registra, consulta, edita y elimina a los organizadores universitarios de las actividades.</p>
+      </section>
+
+      <div id="mensaje-global" class="mensaje" style="display: none" role="status"></div>
+
+      <section id="contenedor-crud">
+        <article class="tarjeta">
+          <h2 id="titulo-formulario">Nuevo organizador</h2>
+          <form id="form-organizador" class="formulario" novalidate autocomplete="off">
+            <input type="hidden" id="id-organizador" value="" />
+
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: María Pérez Loor" />
+              <span class="error-campo" id="error-nombre"></span>
+            </div>
+
+            <div class="campo">
+              <label for="cedula">Cédula</label>
+              <input type="text" id="cedula" name="cedula" placeholder="10 dígitos" />
+              <span class="error-campo" id="error-cedula"></span>
+            </div>
+
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input type="text" id="correo" name="correo" placeholder="nombre@correo.com" />
+              <span class="error-campo" id="error-correo"></span>
+            </div>
+
+            <div class="campo">
+              <label for="facultad">Facultad</label>
+              <select id="facultad" name="facultad">
+                <option value="">Selecciona una opción</option>
+                <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+                <option value="Ciencias Matemáticas y Físicas">Ciencias Matemáticas y Físicas</option>
+                <option value="Comunicación Social">Comunicación Social</option>
+                <option value="Ciencias Médicas">Ciencias Médicas</option>
+                <option value="Jurisprudencia">Jurisprudencia</option>
+                <option value="Administración">Administración</option>
+              </select>
+              <span class="error-campo" id="error-facultad"></span>
+            </div>
+
+            <div class="campo">
+              <label>Tipo de organizador</label>
+              <div class="grupo-opciones">
+                <label><input type="radio" name="tipo" value="Docente" /> Docente</label>
+                <label><input type="radio" name="tipo" value="Estudiante" /> Estudiante</label>
+                <label><input type="radio" name="tipo" value="Administrativo" /> Administrativo</label>
+              </div>
+              <span class="error-campo" id="error-tipo"></span>
+            </div>
+
+            <div class="campo">
+              <label>Áreas que organiza</label>
+              <div class="grupo-opciones">
+                <label><input type="checkbox" name="areas" value="Cultural" /> Cultural</label>
+                <label><input type="checkbox" name="areas" value="Deportiva" /> Deportiva</label>
+                <label><input type="checkbox" name="areas" value="Bienestar" /> Bienestar</label>
+              </div>
+              <span class="error-campo" id="error-areas"></span>
+            </div>
+
+            <div class="campo">
+              <label for="fechaIngreso">Fecha de ingreso</label>
+              <input type="date" id="fechaIngreso" name="fechaIngreso" />
+              <span class="error-campo" id="error-fechaIngreso"></span>
+            </div>
+
+            <div class="campo">
+              <label for="eventos">Eventos organizados</label>
+              <input type="number" id="eventos" name="eventos" placeholder="Entre 0 y 100" />
+              <span class="error-campo" id="error-eventos"></span>
+            </div>
+
+            <div class="acciones-form">
+              <button type="submit" id="btn-guardar" class="boton-principal">Guardar organizador</button>
+              <button type="button" id="btn-cancelar" class="boton-secundario">Limpiar</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="tarjeta">
+          <h2>Listado de organizadores</h2>
+          <div id="barra-herramientas">
+            <input type="text" id="buscador" placeholder="Buscar por nombre, facultad o tipo..." />
+            <span id="contador-registros">0 registros</span>
+          </div>
+          <div class="contenedor-tabla">
+            <table class="tabla-datos">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Cédula</th>
+                  <th>Facultad</th>
+                  <th>Tipo</th>
+                  <th>Áreas</th>
+                  <th>Ingreso</th>
+                  <th>Eventos</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+    <script src="js/crud-organizadores.js"></script>
+  </body>
+</html>

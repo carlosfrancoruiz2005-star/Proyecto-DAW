@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Gabriel Fernando Maldonado Pérez" />
+    <meta name="description" content="Calendario visual de las clases de bienestar y sus próximas fechas." />
+    <title>Calendario de bienestar | Portal de Actividades Culturales y Deportivas</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <style>
+      /* CSS interno: estilos exclusivos de calendario.html */
+      .cal-controles {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+      }
+      .cal-controles h2 {
+        margin-bottom: 0;
+      }
+      .cal-rejilla {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .cal-nombre-dia {
+        padding: 0.4rem 0;
+        text-align: center;
+        font-weight: 700;
+        color: #fff;
+        background-color: var(--color-primario);
+        border-radius: 6px;
+        font-size: 0.85rem;
+      }
+      .cal-celda {
+        min-height: 90px;
+        padding: 0.3rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 6px;
+        background-color: var(--color-superficie);
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .cal-celda:hover {
+        border-color: var(--color-primario);
+      }
+      .cal-vacia {
+        background-color: transparent;
+        border-color: transparent;
+        cursor: default;
+      }
+      .cal-hoy {
+        border: 2px solid var(--color-secundario);
+        background-color: #fff8e5;
+      }
+      .cal-seleccionada {
+        outline: 3px solid var(--color-acento);
+      }
+      .cal-numero {
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .cal-evento {
+        display: block;
+        margin-top: 3px;
+        padding: 1px 4px;
+        border-radius: 4px;
+        font-size: 0.72rem;
+        line-height: 1.3;
+        background-color: #dcefe9;
+        color: #0b5c4b;
+        overflow-wrap: anywhere;
+      }
+      #detalle-dia {
+        margin-top: 1rem;
+      }
+      #lista-proximas li {
+        margin-bottom: 0.4rem;
+      }
+      @media (max-width: 600px) {
+        .cal-celda {
+          min-height: 60px;
+        }
+        .cal-evento {
+          font-size: 0.62rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html">Deportes</a></li>
+          <li><a href="bienestar.html" class="activa" aria-current="page">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html">Actividades culturales</a>
+      <a href="crudTorneos.html">Torneos</a>
+      <a href="crudClasesBienestar.html">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+    <main>
+      <section id="presentacion-calendario" class="portada-seccion">
+        <h1>Calendario de bienestar</h1>
+        <p style="margin-bottom: 0">Consulta en qué fechas hay clases de yoga, meditación y pausas activas.</p>
+      </section>
+
+      <section id="calendario-mes" class="tarjeta">
+        <div class="cal-controles">
+          <button type="button" id="boton-anterior" class="boton-secundario">&laquo; Mes anterior</button>
+          <h2 id="titulo-mes"></h2>
+          <button type="button" id="boton-siguiente" class="boton-secundario">Mes siguiente &raquo;</button>
+        </div>
+        <div id="calendario" class="cal-rejilla" aria-label="Calendario del mes"></div>
+        <div id="detalle-dia" class="mensaje mensaje-exito" role="status">
+          Pulsa un día del calendario para ver sus clases.
+        </div>
+      </section>
+
+      <section id="proximas-fechas">
+        <h2>Próximas fechas</h2>
+        <p>Las clases se registran en la página de gestión de clases de bienestar.</p>
+        <ul id="lista-proximas"></ul>
+        <div class="grupo-botones">
+          <a class="boton-principal" href="crudClasesBienestar.html">Registrar una clase</a>
+          <a class="boton-secundario" href="bienestar.html">Volver a bienestar</a>
+        </div>
+      </section>
+    </main>
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+    <script src="js/calendario.js"></script>
+  </body>
+</html>

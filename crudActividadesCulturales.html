@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Nick Adrián Zambrano Arteaga" />
+    <meta name="description" content="Panel CRUD para la gestión de actividades culturales de CulturaUG." />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <title>CRUD Actividades Culturales | CulturaUG</title>
+
+    <style>
+      .cabecera-crud {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .barra-herramientas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        background-color: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio);
+        box-shadow: var(--sombra);
+        padding: 14px 16px;
+        margin-bottom: 20px;
+      }
+
+      .barra-herramientas input,
+      .barra-herramientas select {
+        padding: 8px 12px;
+        border: 1px solid var(--color-borde);
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      .barra-herramientas input {
+        flex: 1 1 240px;
+      }
+
+      .contador-registros {
+        margin-left: auto;
+        font-size: 14px;
+        font-weight: bold;
+        color: var(--color-suave);
+      }
+
+      .contenedor-formulario {
+        display: none;
+        background-color: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio);
+        box-shadow: var(--sombra);
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+
+      .contenedor-formulario.visible {
+        display: block;
+      }
+
+      .contenedor-formulario h2 {
+        margin-top: 0;
+        margin-bottom: 16px;
+      }
+
+      .grid-formulario {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 768px) {
+        .grid-formulario {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .campo-completo {
+        grid-column: 1 / -1;
+      }
+
+      .campo {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .campo label {
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .campo input[type="text"],
+      .campo input[type="date"],
+      .campo input[type="number"],
+      .campo select,
+      .campo textarea {
+        padding: 8px 10px;
+        border: 1px solid var(--color-borde);
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+      }
+
+      .campo textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .grupo-opciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 6px 0;
+      }
+
+      .grupo-opciones label {
+        font-weight: normal;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .campo input.input-invalido,
+      .campo select.input-invalido,
+      .campo textarea.input-invalido {
+        border-color: #c62828;
+        background-color: #fff8f8;
+      }
+
+      .error-texto {
+        color: #c62828;
+        font-size: 12px;
+        min-height: 16px;
+      }
+
+      .acciones-formulario {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .btn-secundario {
+        background-color: var(--color-fondo);
+        color: var(--color-texto);
+        border: 1px solid var(--color-borde);
+        border-radius: 6px;
+        padding: 10px 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .contenedor-tabla {
+        overflow-x: auto;
+        background-color: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio);
+        box-shadow: var(--sombra);
+      }
+
+      .celda-vacia {
+        text-align: center;
+        padding: 18px;
+        color: var(--color-suave);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      thead th {
+        background-color: var(--color-primario);
+        color: #ffffff;
+        text-align: left;
+        padding: 12px 10px;
+      }
+
+      tbody td {
+        padding: 10px;
+        border-bottom: 1px solid var(--color-borde);
+        vertical-align: middle;
+      }
+
+      tbody tr:hover {
+        background-color: var(--color-fondo);
+      }
+
+      .acciones-fila {
+        display: flex;
+        gap: 6px;
+      }
+
+      .btn-editar,
+      .btn-eliminar {
+        border: none;
+        border-radius: 5px;
+        padding: 6px 10px;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-editar {
+        background-color: var(--color-acento);
+        color: #ffffff;
+      }
+
+      .btn-eliminar {
+        background-color: #c62828;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html">Deportes</a></li>
+          <li><a href="bienestar.html">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html" aria-current="page">Actividades culturales</a>
+      <a href="crudTorneos.html">Torneos</a>
+      <a href="crudClasesBienestar.html">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+
+    <main>
+      <section class="cabecera-crud">
+        <div>
+          <h1>Gestión de Actividades Culturales</h1>
+          <p style="margin: 4px 0 0 0; color: var(--color-suave)">
+            Registra, actualiza o elimina actividades del catálogo cultural de la Universidad de Guayaquil.
+          </p>
+        </div>
+        <button type="button" id="btnNuevaActividad" class="boton-principal">Nueva actividad</button>
+      </section>
+
+      <section class="barra-herramientas" aria-label="Filtros de búsqueda">
+        <input type="text" id="buscarActividad" placeholder="Buscar por título o lugar..." />
+        <select id="filtroCategoria">
+          <option value="">Todas las categorías</option>
+          <option value="Literatura y tradición">Literatura y tradición</option>
+          <option value="Cine">Cine</option>
+          <option value="Música">Música</option>
+          <option value="Artes escénicas">Artes escénicas</option>
+          <option value="Artes visuales">Artes visuales</option>
+        </select>
+        <span id="contadorRegistros" class="contador-registros">0 actividades</span>
+      </section>
+
+      <section id="panelFormulario" class="contenedor-formulario" aria-label="Formulario de actividad cultural">
+        <h2 id="tituloFormulario">Registrar nueva actividad</h2>
+
+        <form id="formActividad" novalidate>
+          <input type="hidden" id="actividadId" />
+
+          <div class="grid-formulario">
+            <div class="campo">
+              <label for="titulo">Título de la actividad</label>
+              <input type="text" id="titulo" placeholder="Ej. Taller de fotografía urbana" />
+              <small id="errorTitulo" class="error-texto"></small>
+            </div>
+
+            <div class="campo">
+              <label for="categoria">Categoría</label>
+              <select id="categoria">
+                <option value="">Seleccione una categoría</option>
+                <option value="Literatura y tradición">Literatura y tradición</option>
+                <option value="Cine">Cine</option>
+                <option value="Música">Música</option>
+                <option value="Artes escénicas">Artes escénicas</option>
+                <option value="Artes visuales">Artes visuales</option>
+              </select>
+              <small id="errorCategoria" class="error-texto"></small>
+            </div>
+
+            <div class="campo">
+              <label for="fecha">Fecha del evento</label>
+              <input type="date" id="fecha" />
+              <small id="errorFecha" class="error-texto"></small>
+            </div>
+
+            <div class="campo">
+              <label for="cupos">Cupos disponibles (5 a 500)</label>
+              <input type="number" id="cupos" placeholder="Ej. 40" />
+              <small id="errorCupos" class="error-texto"></small>
+            </div>
+
+            <div class="campo">
+              <label for="lugar">Lugar o plataforma</label>
+              <input type="text" id="lugar" placeholder="Ej. Sala de Estudio detrás de Rectorado" />
+              <small id="errorLugar" class="error-texto"></small>
+            </div>
+
+            <div class="campo">
+              <label for="organizador">Organizador responsable</label>
+              <input type="text" id="organizador" placeholder="Ej. Bienestar Universitario UG" />
+              <small id="errorOrganizador" class="error-texto"></small>
+            </div>
+
+            <div class="campo">
+              <label>Modalidad</label>
+              <div class="grupo-opciones">
+                <label><input type="radio" name="modalidad" value="Presencial" /> Presencial</label>
+                <label><input type="radio" name="modalidad" value="En línea" /> En línea</label>
+              </div>
+              <small id="errorModalidad" class="error-texto"></small>
+            </div>
+
+            <div class="campo">
+              <label>Dirigido a</label>
+              <div class="grupo-opciones">
+                <label><input type="checkbox" name="dirigido" value="Estudiantes" /> Estudiantes</label>
+                <label><input type="checkbox" name="dirigido" value="Docentes" /> Docentes</label>
+                <label><input type="checkbox" name="dirigido" value="Administrativos" /> Administrativos</label>
+              </div>
+              <small id="errorDirigido" class="error-texto"></small>
+            </div>
+
+            <div class="campo campo-completo">
+              <label for="descripcion">Descripción de la actividad</label>
+              <textarea id="descripcion" placeholder="Describe en qué consiste la actividad cultural..."></textarea>
+              <small id="errorDescripcion" class="error-texto"></small>
+            </div>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" id="btnGuardar" class="boton-principal">Guardar actividad</button>
+            <button type="button" id="btnCancelar" class="btn-secundario">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="contenedor-tabla" aria-label="Listado de actividades culturales">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Categoría</th>
+              <th>Fecha</th>
+              <th>Cupos</th>
+              <th>Modalidad</th>
+              <th>Dirigido a</th>
+              <th>Lugar</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+
+    <script src="js/crudActividadesCulturales.js"></script>
+  </body>
+</html>
