@@ -3,7 +3,7 @@
 Proyecto de primer parcial de la asignatura **Desarrollo de Aplicaciones Web** 
 
 ## Descripción
-Sitio web informativo e interactivo para difundir y gestionar las actividades extracurriculares de la Universidad de Guayaquil en las áreas de cultura, deporte y bienestar universitario, permitiendo a los estudiantes explorar eventos, inscribirse y dejar valoraciones, así como administrar registros mediante módulos CRUD con almacenamiento en `localStorage`.
+Sitio web informativo e interactivo para difundir y gestionar las actividades extracurriculares de la Universidad de Guayaquil en las áreas de cultura, deporte y bienestar universitario, permitiendo a los estudiantes explorar eventos, inscribirse y dejar valoraciones, así como administrar registros mediante módulos CRUD con almacenamiento en `localStorage`..
 
 ## Tecnologías utilizadas
 * **HTML5**
