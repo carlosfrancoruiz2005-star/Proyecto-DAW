@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="author" content="Franco Ruiz Carlos" />
+
+    <title>Inscripciones | CulturaUG</title>
+
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="css/estilos.css" />
+
+    <!-- CSS interno -->
+    <style>
+      .portada-inscripciones {
+        background: linear-gradient(120deg, #123d36, #218b65);
+        color: white;
+        padding: 65px 25px;
+        text-align: center;
+        border-radius: 14px;
+        margin-bottom: 35px;
+      }
+
+      .portada-inscripciones h1 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .seccion-pasos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .numero-paso {
+        background: #16845c;
+        color: white;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      .requisitos {
+        margin: 20px 0;
+        padding-left: 25px;
+      }
+
+      .requisitos li {
+        margin-bottom: 12px;
+      }
+
+      .mensaje-inscripcion {
+        display: none;
+        background: #e0f5e9;
+        color: #176b50;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+      }
+      .tarjeta {
+        background-color: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+      }
+
+      .tarjeta h3 {
+        color: #176b50;
+        margin-bottom: 10px;
+      }
+
+      .tarjeta p {
+        color: #586761;
+      }
+
+      .boton {
+        display: inline-block;
+        background-color: #16845c;
+        color: white;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .boton:hover {
+        background-color: #106644;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Encabezado -->
+    <header class="encabezado">
+      <div class="contenedor encabezado-contenido">
+        <div class="logo">UniActiva</div>
+
+        <nav class="menu">
+          <a href="index.html">Inicio</a>
+          <a href="inscripciones.html">Inscripciones</a>
+          <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
+          <a href="crudInscripciones.html">Administración</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="contenedor">
+      <!-- Portada -->
+      <section class="portada-inscripciones">
+        <h1>¡Participa en las Actividades de CulturaUG!</h1>
+
+        <p>
+          Descubre nuevas experiencias, desarrolla tus habilidades y forma parte de las actividades culturales,
+          deportivas y de bienestar de nuestra comunidad universitaria.
+        </p>
+
+        <br />
+
+        <a href="crudInscripciones.html" class="boton" style="background-color: #ffffff; color: #176b50">
+          Inscribirme ahora
+        </a>
+      </section>
+
+      <!-- Pasos -->
+      <section>
+        <h2>¿Cómo puedo inscribirme?</h2>
+
+        <p>Participar en nuestras actividades es sencillo. Sigue estos cuatro pasos:</p>
+
+        <div class="seccion-pasos">
+          <article class="tarjeta">
+            <div class="numero-paso">1</div>
+            <h3>Explora las actividades</h3>
+            <p>Consulta las actividades deportivas, culturales y de bienestar disponibles.</p>
+          </article>
+
+          <article class="tarjeta">
+            <div class="numero-paso">2</div>
+            <h3>Selecciona una actividad</h3>
+            <p>Escoge la actividad que más te interese según tus gustos y disponibilidad.</p>
+          </article>
+
+          <article class="tarjeta">
+            <div class="numero-paso">3</div>
+            <h3>Completa el formulario</h3>
+            <p>Ingresa tus datos personales y selecciona la actividad en la que deseas participar.</p>
+          </article>
+
+          <article class="tarjeta">
+            <div class="numero-paso">4</div>
+            <h3>Confirma tu inscripción</h3>
+            <p>Revisa los datos registrados y consulta la información de tu participación.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Requisitos -->
+      <section class="tarjeta">
+        <h2>Requisitos para participar</h2>
+
+        <ul class="requisitos">
+          <li>Ser estudiante de la comunidad universitaria.</li>
+          <li>Proporcionar información personal correcta.</li>
+          <li>Seleccionar una actividad disponible.</li>
+          <li>Respetar los horarios establecidos.</li>
+          <li>Cumplir las normas de cada actividad.</li>
+        </ul>
+
+        <button class="boton" id="btnRequisitos">Consultar recomendaciones</button>
+
+        <div class="mensaje-inscripcion" id="mensajeRequisitos">
+          <strong>¡Importante!</strong>
+          Antes de inscribirte, verifica los cupos disponibles, los horarios y las condiciones de participación de cada
+          actividad.
+        </div>
+      </section>
+
+      <!-- Invitación -->
+      <section style="text-align: center; padding: 40px 10px">
+        <h2>¡Anímate a participar!</h2>
+
+        <p>Aprovecha las oportunidades que ofrece UniActiva y vive nuevas experiencias.</p>
+
+        <br />
+
+        <a href="crudInscripciones.html" class="boton"> Ir al formulario de inscripción </a>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+
+    <!-- JavaScript externo -->
+    <script src="js/inscripciones.js"></script>
+  </body>
+</html>

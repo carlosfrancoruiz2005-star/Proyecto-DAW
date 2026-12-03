@@ -58,11 +58,11 @@ a:active { color: var(--color-secundario); }
 a:focus { outline: 3px solid var(--color-secundario); outline-offset: 2px; }
 
 /* ---------- Selectores de atributo ---------- */
-a[target="_blank"] { text-underline-offset: 3px; }            /* = */
-a[href^="http"]::after { content: " ↗"; font-size: .8em; }    /* ^= */
-a[href*="crud"] { font-weight: 600; }                         /* *= */
-a[href$=".html"] { text-decoration: none; }                   /* $= */
-a[class="logo-enlace"] { letter-spacing: .02em; }             /* = */
+a[target="_blank"] { text-underline-offset: 3px; }            
+a[href^="http"]::after { content: " ↗"; font-size: .8em; }    
+a[href*="crud"] { font-weight: 600; }                         
+a[href$=".html"] { text-decoration: none; }                   
+a[class="logo-enlace"] { letter-spacing: .02em; }             
 
 /* ---------- Encabezado y menú (FLEXBOX) ---------- */
 #encabezado {

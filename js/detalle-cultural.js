@@ -212,7 +212,7 @@ function mostrarActividad() {
   imagenActividad.src = actividadActual.imagen;
   imagenActividad.alt = `Afiche de ${actividadActual.titulo}`;
   infoOrganizador.textContent = actividadActual.organizador;
-  enlaceInscripcion.href = `inscripciones.html?actividad=${actividadActual.id}`;
+  enlaceInscripcion.href = `inscripciones.html?actividad=${encodeURIComponent(actividadActual.id)}`;
 }
 
 function mostrarPestana() {

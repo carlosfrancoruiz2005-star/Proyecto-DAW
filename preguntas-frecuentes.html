@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="author" content="Franco Ruiz Carlos" />
+
+    <title>Preguntas Frecuentes | UniActiva</title>
+
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="css/estilos.css" />
+
+    <!-- CSS interno -->
+    <style>
+      .portada-faq {
+        background: linear-gradient(120deg, #123d36, #218b65);
+        color: white;
+        padding: 55px 25px;
+        text-align: center;
+        border-radius: 14px;
+        margin-bottom: 35px;
+      }
+
+      .portada-faq h1 {
+        font-size: 35px;
+        margin-bottom: 12px;
+      }
+
+      .contenedor-faq {
+        max-width: 850px;
+        margin: auto;
+      }
+
+      .categoria-faq {
+        color: #176b50;
+        margin: 25px 0 12px;
+      }
+
+      .pregunta {
+        background: white;
+        border-radius: 9px;
+        margin-bottom: 12px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .boton-pregunta {
+        width: 100%;
+        padding: 18px;
+        background: white;
+        border: none;
+        text-align: left;
+        font-size: 16px;
+        font-weight: bold;
+        color: #26332f;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .boton-pregunta:hover {
+        background: #eaf5ef;
+      }
+
+      .respuesta {
+        display: none;
+        padding: 0 18px 18px;
+        color: #586761;
+      }
+
+      .respuesta.activa {
+        display: block;
+      }
+
+      .simbolo {
+        color: #16845c;
+        font-size: 22px;
+      }
+
+      .buscador-faq {
+        max-width: 600px;
+        margin: 25px auto;
+      }
+
+      .mensaje-sin-resultados {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        color: #a33;
+      }
+
+      .buscador-faq input[type="text"] {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ccd7d1;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+
+      .tarjeta {
+        background-color: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+      }
+
+      .tarjeta h2 {
+        color: #176b50;
+        margin-bottom: 10px;
+      }
+
+      .tarjeta p {
+        color: #586761;
+      }
+
+      .boton {
+        display: inline-block;
+        background-color: #16845c;
+        color: white;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .boton:hover {
+        background-color: #106644;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Encabezado -->
+    <header class="encabezado">
+      <div class="contenedor encabezado-contenido">
+        <div class="logo">UniActiva</div>
+
+        <nav class="menu">
+          <a href="index.html">Inicio</a>
+          <a href="inscripciones.html">Inscripciones</a>
+          <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
+          <a href="crud/crudInscripciones.html">Administración</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="contenedor">
+      <!-- Portada -->
+      <section class="portada-faq">
+        <h1>Preguntas frecuentes</h1>
+
+        <p>Encuentra respuestas a las dudas más comunes sobre las actividades e inscripciones de UniActiva.</p>
+      </section>
+
+      <!-- Buscador -->
+      <section class="contenedor-faq">
+        <h2>¿En qué podemos ayudarte?</h2>
+
+        <div class="buscador-faq">
+          <input
+            type="text"
+            id="buscarPregunta"
+            placeholder="Buscar una pregunta..."
+            style="width: 100%; padding: 14px; border-radius: 8px"
+          />
+        </div>
+
+        <p class="mensaje-sin-resultados" id="sinResultados">No encontramos preguntas relacionadas con tu búsqueda.</p>
+
+        <!-- Categoría 1 -->
+        <h3 class="categoria-faq">Inscripciones</h3>
+
+        <article class="pregunta">
+          <button class="boton-pregunta">
+            ¿Quiénes pueden inscribirse?
+            <span class="simbolo">+</span>
+          </button>
+
+          <div class="respuesta">
+            Pueden inscribirse los estudiantes de la comunidad universitaria que cumplan las condiciones establecidas
+            para cada actividad.
+          </div>
+        </article>
+
+        <article class="pregunta">
+          <button class="boton-pregunta">
+            ¿Cómo puedo realizar una inscripción?
+            <span class="simbolo">+</span>
+          </button>
+
+          <div class="respuesta">
+            Debes ingresar a la sección de inscripciones, completar el formulario con tus datos personales, seleccionar
+            una actividad y registrar tu solicitud.
+          </div>
+        </article>
+
+        <article class="pregunta">
+          <button class="boton-pregunta">
+            ¿Puedo inscribirme en varias actividades?
+            <span class="simbolo">+</span>
+          </button>
+
+          <div class="respuesta">
+            Sí, siempre que exista disponibilidad de cupos y los horarios de las actividades no se crucen.
+          </div>
+        </article>
+
+        <!-- Categoría 2 -->
+        <h3 class="categoria-faq">Cupos y horarios</h3>
+
+        <article class="pregunta">
+          <button class="boton-pregunta">
+            ¿Cómo puedo saber si hay cupos disponibles?
+            <span class="simbolo">+</span>
+          </button>
+
+          <div class="respuesta">
+            Puedes consultar la disponibilidad de cada actividad antes de realizar tu inscripción.
+          </div>
+        </article>
+
+        <article class="pregunta">
+          <button class="boton-pregunta">
+            ¿Dónde puedo consultar los horarios?
+            <span class="simbolo">+</span>
+          </button>
+
+          <div class="respuesta">
+            Los horarios se publicarán junto con la información de cada actividad en el portal UniActiva.
+          </div>
+        </article>
+
+        <!-- Categoría 3 -->
+        <h3 class="categoria-faq">Cancelaciones y confirmaciones</h3>
+
+        <article class="pregunta">
+          <button class="boton-pregunta">
+            ¿Cómo puedo cancelar mi inscripción?
+            <span class="simbolo">+</span>
+          </button>
+
+          <div class="respuesta">
+            Puedes comunicarte con los organizadores de la actividad para solicitar la cancelación de tu registro.
+          </div>
+        </article>
+
+        <article class="pregunta">
+          <button class="boton-pregunta">
+            ¿Cómo sé si mi inscripción fue registrada?
+            <span class="simbolo">+</span>
+          </button>
+
+          <div class="respuesta">
+            Después de completar el formulario, podrás consultar el registro de tu inscripción en el sistema.
+          </div>
+        </article>
+
+        <!-- Contacto -->
+        <section class="tarjeta" style="margin-top: 35px; text-align: center">
+          <h2>¿Tienes otra pregunta?</h2>
+
+          <p>Si no encontraste la respuesta que buscabas, puedes comunicarte con nuestro equipo.</p>
+
+          <br />
+
+          <a href="inscripciones.html" class="boton"> Volver a inscripciones </a>
+        </section>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+
+    <!-- JavaScript externo -->
+    <script src="js/preguntas-frecuentes.js"></script>
+  </body>
+</html>
