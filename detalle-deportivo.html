@@ -1,0 +1,211 @@
+/* Autor: Marcelo Andrés Tacuri Tumbaco */
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Marcelo Andrés Tacuri Tumbaco" />
+    <meta
+      name="description"
+      content="Ficha detallada de un torneo deportivo universitario: fecha, lugar y requisitos."
+    />
+    <title>Detalle deportivo | Portal de Actividades Culturales y Deportivas</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <style>
+      .oculta {
+        display: none;
+      }
+      .volver-enlace {
+        display: inline-block;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      .cabecera-torneo {
+        margin-bottom: 1.2rem;
+      }
+      .etiqueta-deporte {
+        display: inline-block;
+        padding: 0.15rem 0.8rem;
+        margin-bottom: 0.4rem;
+        border: 1px solid var(--color-acento);
+        border-radius: 999px;
+        color: var(--color-acento);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .etiqueta-estado {
+        display: inline-block;
+        margin-left: 0.4rem;
+        padding: 0.15rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #1b1b1b;
+        background-color: var(--color-secundario);
+      }
+      .datos-rapidos {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--espacio);
+        margin-bottom: 1.5rem;
+      }
+      .dato-tarjeta {
+        padding: 0.9rem 1.1rem;
+        background-color: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio);
+        box-shadow: var(--sombra);
+      }
+      .dato-etiqueta {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--color-suave);
+      }
+      .dato-valor {
+        font-weight: 700;
+      }
+      .detalle-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--espacio);
+        align-items: start;
+      }
+      .barra-pestanas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 1px solid var(--color-borde);
+      }
+      .pestana-btn.pestana-activa {
+        background-color: var(--color-primario);
+        color: #fff;
+      }
+      #contenido-pestana h3 {
+        margin-bottom: 0.5rem;
+      }
+      #contenido-pestana ul {
+        margin-bottom: 0;
+      }
+      .panel-lateral h3 {
+        margin-bottom: 0.4rem;
+      }
+      .lista-info {
+        list-style: none;
+        padding: 0;
+      }
+      .lista-info li {
+        margin-bottom: 0.4rem;
+      }
+      #otros-torneos li {
+        margin-bottom: 0.3rem;
+      }
+      @media (min-width: 768px) {
+        .datos-rapidos {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (min-width: 900px) {
+        .detalle-grid {
+          grid-template-columns: 1.7fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html" class="activa" aria-current="page">Deportes</a></li>
+          <li><a href="bienestar.html">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html">Actividades culturales</a>
+      <a href="crudTorneos.html">Torneos</a>
+      <a href="crudClasesBienestar.html">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+    <main>
+      <a href="deportes.html" class="volver-enlace">← Volver a Deportes</a>
+
+      <p id="mensaje-error" class="mensaje mensaje-error oculta">
+        No se encontró el torneo. Vuelve a <a href="deportes.html">Deportes</a> y elige uno de la lista.
+      </p>
+
+      <div id="contenido-torneo">
+        <section class="cabecera-torneo">
+          <span id="etiqueta-deporte" class="etiqueta-deporte">Deporte</span>
+          <span id="etiqueta-estado" class="etiqueta-estado">Estado</span>
+          <h1 id="titulo-torneo">Torneo</h1>
+        </section>
+
+        <section class="datos-rapidos" aria-label="Información rápida del torneo">
+          <div class="dato-tarjeta">
+            <span class="dato-etiqueta">Fecha de inicio</span>
+            <span id="dato-fecha" class="dato-valor">-</span>
+          </div>
+          <div class="dato-tarjeta">
+            <span class="dato-etiqueta">Lugar</span>
+            <span id="dato-lugar" class="dato-valor">-</span>
+          </div>
+          <div class="dato-tarjeta">
+            <span class="dato-etiqueta">Cupos</span>
+            <span id="dato-cupos" class="dato-valor">-</span>
+          </div>
+        </section>
+
+        <div class="detalle-grid">
+          <section class="tarjeta" aria-label="Detalles del torneo">
+            <div class="barra-pestanas">
+              <button type="button" id="descripcion" class="boton-secundario pestana-btn pestana-activa">
+                Descripción
+              </button>
+              <button type="button" id="requisitos" class="boton-secundario pestana-btn">Requisitos</button>
+              <button type="button" id="fechas" class="boton-secundario pestana-btn">Fechas y lugar</button>
+            </div>
+            <div id="contenido-pestana"></div>
+          </section>
+
+          <aside class="tarjeta panel-lateral">
+            <h3>Datos del torneo</h3>
+            <ul class="lista-info">
+              <li><strong>Deporte:</strong> <span id="info-deporte">-</span></li>
+              <li><strong>Categoría:</strong> <span id="info-categoria">-</span></li>
+              <li><strong>Requisitos:</strong> <span id="info-total-requisitos">-</span></li>
+            </ul>
+
+            <h3>Más torneos de este deporte</h3>
+            <ul id="otros-torneos"></ul>
+
+            <div class="grupo-botones">
+              <a class="boton-principal" href="deportes.html">Ver todos los torneos</a>
+              <a class="boton-secundario" href="crudTorneos.html">Gestionar torneos</a>
+            </div>
+            <p class="nota" style="margin-bottom: 0">La información se toma de los torneos registrados en el portal.</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+    <script src="js/torneos-datos.js"></script>
+    <script src="js/detalle-deportivo.js"></script>
+  </body>
+</html>
