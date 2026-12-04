@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Marcelo Andrés Tacuri Tumbaco" />
+    <meta
+      name="description"
+      content="CRUD de torneos y competencias deportivas universitarias con validaciones en JavaScript."
+    />
+    <title>Gestión de torneos | Portal de Actividades Culturales y Deportivas</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <style>
+      .panel-crud {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--espacio);
+        align-items: start;
+      }
+      .panel-crud > section {
+        min-width: 0;
+      }
+      #formulario-torneo input[type="number"] {
+        width: 100%;
+        padding: 0.6rem 0.7rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 8px;
+        background-color: #fff;
+        font: inherit;
+      }
+      #formulario-torneo input[type="number"]:focus {
+        outline: 3px solid var(--color-secundario);
+        border-color: var(--color-primario);
+      }
+      .campo-invalido input[type="number"] {
+        border-color: var(--color-error);
+        background-color: #fff5f4;
+      }
+      #formulario-torneo textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      .boton-chico {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.85rem;
+        margin: 0 0.25rem 0.25rem 0;
+      }
+      .celda-acciones {
+        white-space: nowrap;
+      }
+      #mensaje-general {
+        display: none;
+      }
+      #resumen-registros {
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+      }
+      .barra-filtro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+      }
+      .barra-filtro select {
+        width: auto;
+        min-width: 200px;
+      }
+      .etiqueta-requisito {
+        display: inline-block;
+        margin: 0.1rem;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        background-color: var(--color-secundario);
+        color: #1b1b1b;
+      }
+      a[href^="detalle"] {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="encabezado">
+      <a class="logo-enlace" href="index.html"
+        ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+      >
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="culturales.html">Culturales</a></li>
+          <li><a href="deportes.html">Deportes</a></li>
+          <li><a href="bienestar.html">Bienestar</a></li>
+          <li><a href="inscripciones.html">Inscripciones</a></li>
+          <li><a href="valoraciones.html">Valoraciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <nav class="menu-gestion" aria-label="Gestión de datos">
+      <strong>Gestión (CRUD):</strong>
+      <a href="crudOrganizadores.html">Organizadores</a>
+      <a href="crudActividadesCulturales.html">Actividades culturales</a>
+      <a href="crudTorneos.html" class="activa" aria-current="page">Torneos</a>
+      <a href="crudClasesBienestar.html">Clases de bienestar</a>
+      <a href="crudInscripciones.html">Inscripciones</a>
+      <a href="crudValoraciones.html">Valoraciones</a>
+    </nav>
+    <main>
+      <section id="presentacion-crud" class="portada-seccion">
+        <h1>Gestión de torneos</h1>
+        <p style="margin-bottom: 0">
+          Registra, consulta, edita y elimina los torneos y competencias deportivas de la universidad.
+        </p>
+      </section>
+
+      <div id="mensaje-general" role="status"></div>
+
+      <div class="panel-crud">
+        <section id="seccion-formulario" class="tarjeta">
+          <h2 id="titulo-formulario">Nuevo torneo</h2>
+          <form id="formulario-torneo" class="formulario dos-columnas" novalidate autocomplete="off">
+            <div class="campo">
+              <label for="nombre">Nombre del torneo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Copa Facultades de Fútbol" />
+              <span class="error-campo" id="error-nombre"></span>
+            </div>
+            <div class="campo">
+              <label for="deporte">Deporte</label>
+              <select id="deporte" name="deporte">
+                <option value="">Selecciona un deporte</option>
+                <option value="Fútbol">Fútbol</option>
+                <option value="Básquet">Básquet</option>
+                <option value="Voleibol">Voleibol</option>
+                <option value="Ajedrez">Ajedrez</option>
+                <option value="Atletismo">Atletismo</option>
+                <option value="Natación">Natación</option>
+              </select>
+              <span class="error-campo" id="error-deporte"></span>
+            </div>
+            <div class="campo">
+              <label for="fecha">Fecha de inicio</label>
+              <input type="date" id="fecha" name="fecha" />
+              <span class="error-campo" id="error-fecha"></span>
+            </div>
+            <div class="campo">
+              <label for="cupos">Cupos de equipos o participantes</label>
+              <input type="number" id="cupos" name="cupos" placeholder="Entre 2 y 64" />
+              <span class="error-campo" id="error-cupos"></span>
+            </div>
+            <div class="campo campo-completo">
+              <label for="lugar">Lugar</label>
+              <input type="text" id="lugar" name="lugar" placeholder="Ejemplo: Coliseo universitario" />
+              <span class="error-campo" id="error-lugar"></span>
+            </div>
+            <div class="campo campo-completo">
+              <fieldset>
+                <legend>Categoría</legend>
+                <div class="opciones">
+                  <label><input type="radio" name="categoria" value="Masculino" /> Masculino</label>
+                  <label><input type="radio" name="categoria" value="Femenino" /> Femenino</label>
+                  <label><input type="radio" name="categoria" value="Mixto" /> Mixto</label>
+                </div>
+              </fieldset>
+              <span class="error-campo" id="error-categoria"></span>
+            </div>
+            <div class="campo campo-completo">
+              <fieldset>
+                <legend>Requisitos para participar</legend>
+                <div class="opciones">
+                  <label><input type="checkbox" name="requisitos" value="Carné estudiantil" /> Carné estudiantil</label>
+                  <label
+                    ><input type="checkbox" name="requisitos" value="Certificado médico" /> Certificado médico</label
+                  >
+                  <label><input type="checkbox" name="requisitos" value="Seguro de accidentes" /> Seguro de accidentes</label>
+                  <label
+                    ><input type="checkbox" name="requisitos" value="Autorización de facultad" /> Autorización de
+                    facultad</label
+                  >
+                </div>
+              </fieldset>
+              <span class="error-campo" id="error-requisitos"></span>
+            </div>
+            <div class="campo campo-completo">
+              <label for="descripcion">Descripción</label>
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                placeholder="Describe el torneo (entre 10 y 200 caracteres)"
+              ></textarea>
+              <span class="error-campo" id="error-descripcion"></span>
+            </div>
+            <div class="grupo-botones campo-completo">
+              <button type="submit" id="boton-guardar" class="boton-principal">Guardar torneo</button>
+              <button type="button" id="boton-cancelar" class="boton-secundario" style="display: none">
+                Cancelar edición
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="seccion-tabla" class="tarjeta">
+          <h2>Torneos registrados</h2>
+          <p id="resumen-registros"></p>
+          <div class="barra-filtro">
+            <label for="filtro-deporte">Filtrar por deporte:</label>
+            <select id="filtro-deporte">
+              <option value="">Todos los deportes</option>
+              <option value="Fútbol">Fútbol</option>
+              <option value="Básquet">Básquet</option>
+              <option value="Voleibol">Voleibol</option>
+              <option value="Ajedrez">Ajedrez</option>
+              <option value="Atletismo">Atletismo</option>
+              <option value="Natación">Natación</option>
+            </select>
+          </div>
+          <div class="contenedor-tabla">
+            <table class="tabla-datos">
+              <thead>
+                <tr>
+                  <th>Torneo</th>
+                  <th>Deporte</th>
+                  <th>Fecha</th>
+                  <th>Cupos</th>
+                  <th>Lugar</th>
+                  <th>Categoría</th>
+                  <th>Requisitos</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+    <script src="js/torneos-datos.js"></script>
+    <script src="js/crud-torneos.js"></script>
+  </body>
+</html>
